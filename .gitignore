@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output
+/.svelte-kit/
+/build/
+.output/
+.vercel/
+.netlify/
+.wrangler/
+*.tsbuildinfo
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Environment
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Editor and agent settings
+.vscode/
+.claude/settings.local.json
+
+# Logs and caches
+*.log
+npm-debug.log*
+.eslintcache
+.prettiercache
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db

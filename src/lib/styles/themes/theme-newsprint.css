@@ -1,0 +1,94 @@
+/*
+ * theme-newsprint: paper, ink, and one red
+ *
+ * Warm off-white paper and near-black ink by day, the reverse by night, following the
+ * reader's system setting. A serif for reading and for headlines, a sans for labels
+ * and navigation, a mono for datelines. Hairline rules, square corners, no shadows.
+ * The theme is the class `theme-newsprint` on <html>. This file holds token values
+ * only; the rules that use them are in src/app.css and the components. A second theme
+ * is a copy of this file with new values, one more import line in src/app.css, and its
+ * class name in src/app.html.
+ *
+ * Each ink-on-surface and text-on-fill pair below was computed against WCAG 2.2 AA
+ * (4.5:1), in light and in dark. The lowest is the red ink on the raised surface in
+ * light, at 5.8:1.
+ */
+
+/* The fonts belong to the theme, so the theme loads them. Each is one variable file
+   per style, served from this site. Newsreader carries an optical-size axis, so
+   headlines and small text each get the cut drawn for their size. */
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+
+/* `:root.theme-newsprint` outranks the plain `:root` defaults in src/app.css. */
+:root.theme-newsprint {
+   /* Light or dark, as the reader's system asks. Every color below names both. */
+   color-scheme: light dark;
+
+   /* Surfaces, from the furthest back to the nearest. */
+   --surface-page: light-dark(oklch(0.985 0.005 85), oklch(0.16 0.005 60));
+   --surface-card: light-dark(oklch(0.955 0.008 85), oklch(0.205 0.006 60));
+   --surface-raised: light-dark(oklch(0.925 0.01 85), oklch(0.25 0.008 60));
+
+   /* Text, the hairlines between stories, and the heavy rule that opens a section. */
+   --ink: light-dark(oklch(0.2 0.01 60), oklch(0.93 0.01 85));
+   --ink-muted: light-dark(oklch(0.45 0.01 60), oklch(0.74 0.01 85));
+   --line: light-dark(oklch(0.86 0.01 85), oklch(0.32 0.008 60));
+   --rule: var(--ink);
+
+   /* Each accent comes as a pair. The fill is for backgrounds, with its own text color
+      to go on top. The ink is for text and links on the surfaces. */
+   --red-fill: oklch(0.5 0.19 27);
+   --on-red: oklch(0.98 0.01 85);
+   --red-ink: light-dark(oklch(0.48 0.19 27), oklch(0.74 0.15 27));
+
+   --blue-fill: oklch(0.42 0.12 255);
+   --on-blue: oklch(0.98 0.01 255);
+   --blue-ink: light-dark(oklch(0.42 0.13 255), oklch(0.78 0.1 250));
+
+   /* Fonts. */
+   --font-sans: 'Newsreader Variable', Charter, Georgia, serif;
+   --font-display: 'Newsreader Variable', Charter, Georgia, serif;
+   --font-display-weight: 650;
+   --font-ui: 'Instrument Sans Variable', system-ui, sans-serif;
+   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+   /* Graffiti's own type scale: body text from 17px on a phone to 20px on a wide
+      window, and each heading level a fifth to a quarter larger than the one below. */
+   --font-size-min: 17;
+   --font-size-max: 20;
+   --font-ratio-min: 1.2;
+   --font-ratio-max: 1.25;
+   --lh: 1.55;
+
+   /* Graffiti's own tokens, fed from the values above. Graffiti derives its tints,
+      borders, and control colors from these, so its parts follow the theme too. Each
+      value above already names its light and dark color, so both of Graffiti's slots
+      take the same token. */
+   --bg-light: var(--surface-page);
+   --bg-dark: var(--surface-page);
+   --fg-light: var(--ink);
+   --fg-dark: var(--ink);
+   --primary: var(--blue-fill);
+   --accent: var(--red-fill);
+   --error: var(--red-ink);
+   --focus-ring: 2px solid var(--blue-ink);
+
+   /* Square corners. */
+   --br-xs: 0;
+   --br-s: 0;
+   --br-m: 0;
+   --br-l: 0;
+   --br-xl: 0;
+   --br-xxl: 0;
+
+   /* Flat: a rule or a tinted surface separates things, never a shadow. */
+   --shadow-1: none;
+   --shadow-2: none;
+   --shadow-3: none;
+   --shadow-4: none;
+   --shadow-5: none;
+   --shadow-6: none;
+}
